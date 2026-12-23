@@ -131,7 +131,8 @@ footer{color:var(--soft);font-size:15px;padding-block:24px 34px}
 <audio id="au" preload="metadata"></audio>
 <script>
 {
-const FEED='https://935f4e03bd35.jellypod.com/rss';
+const FEED=new URL('feed.xml',location.href.split('#')[0]).href;
+const BACKUP='https://935f4e03bd35.jellypod.com/rss'; /* still read during the trial, in case a morning's copy is late */
 const $=i=>document.getElementById(i),au=$('au');
 let eps=window.EPISODES||[],cur=null,open=null,pending=0;
 const mmss=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -208,9 +209,12 @@ function item(i){
 async function refresh(){
   if(window.DRAFT)return;
   try{
-    const r=await fetch(FEED,{cache:'no-store'});if(!r.ok)throw 0;
-    const x=new DOMParser().parseFromString(await r.text(),'text/xml');
-    const got=[...x.querySelectorAll('item')].flatMap(i=>{try{return[item(i)]}catch{return[]}}).filter(e=>e.audio).sort((a,b)=>b.date.localeCompare(a.date));
+    const read=async u=>{
+      const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw 0;
+      const x=new DOMParser().parseFromString(await r.text(),'text/xml');
+      return[...x.querySelectorAll('item')].flatMap(i=>{try{return[item(i)]}catch{return[]}}).filter(e=>e.audio)};
+    const [ours,theirs]=await Promise.all([FEED,BACKUP].map(u=>read(u).catch(()=>[])));
+    const got=[...ours,...theirs.filter(e=>!ours.some(o=>o.id===e.id))].sort((a,b)=>b.date.localeCompare(a.date));
     if(!got.length)throw 0;
     eps=got;
     list();route();
