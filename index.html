@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First Light Santa Cruz</title>
+<meta name="claude:search" content="A podcast page for First Light Santa Cruz, a private test show of local news, weather and surf. Play each morning's episode and follow links to the full stories at the local outlets that reported them. Teal, cream and sunrise colors with the show's cover art.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="cover.jpg">
+<link rel="apple-touch-icon" href="cover.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe6cf,#0f2227);--card:light-dark(#fffdf7,#18323a);--ink:light-dark(#17333a,#f3ecdb);--soft:light-dark(#4a6268,#a9c0c2);--line:light-dark(#e2d9c2,#2c4a51);--link:light-dark(#9c3b26,#f5a88c);--teal:#1f444c;--cream:#f5efdf;--gold:#f7c87c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;padding-bottom:var(--pb,0)}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3{line-height:1.12;font-weight:900;text-wrap:balance}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.in{max-width:760px;margin:auto;padding-inline:16px}
+header{background:var(--teal) url(bay.jpg) 50% 34%/cover;color:var(--cream);padding-bottom:84px;position:relative}
+header::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1f444cf2 35%,#1f444c66)}
+.head{position:relative;display:grid;grid-template-columns:clamp(104px,27vw,168px) minmax(0,1fr);gap:clamp(16px,3vw,28px);align-items:center;padding-block:26px}
+.head img{width:100%;height:auto;aspect-ratio:1;display:block}
+h1{font-size:clamp(27px,5.6vw,44px)}
+.head a{color:inherit;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:8px}
+nav a{min-height:44px;display:flex;align-items:center;font-weight:600}
+nav a:hover{text-decoration:underline}
+main.in{position:relative;margin-top:-84px}
+.card{background:var(--card);border-radius:12px;padding:clamp(20px,4.4vw,36px)}
+.card p+p{margin-top:14px}
+.note{color:var(--soft)}
+.say{font-size:clamp(18px,2.6vw,20px);line-height:1.45;font-weight:600}
+h2{font-size:clamp(26px,4.8vw,36px)}
+h3{font-size:21px;margin-top:32px}
+ul{list-style:none;padding:0;margin-top:6px}
+#eps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;padding-block:20px;border-bottom:1px solid var(--line)}
+#eps li:last-child,#src li:last-child{border:0;padding-bottom:0}
+#eps b{display:block;font-size:19px;line-height:1.25;font-weight:800}
+#eps b a{color:inherit;text-decoration:none}#eps b a:hover{text-decoration:underline}
+#eps p{margin-top:5px;font-size:16px;line-height:1.45;color:var(--soft)}
+#eps p+p{margin-top:5px}
+.go{width:52px;height:52px;border-radius:50%;background:var(--teal);color:var(--gold);display:grid;place-items:center;flex:none}
+:root[data-theme=dark] .go{background:var(--gold);color:var(--teal)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .go{background:var(--gold);color:var(--teal)}}
+.go svg{width:24px;height:24px;fill:currentColor}
+.go .b,.go.on .a{display:none}.go.on .b{display:block}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-top:-10px;font-weight:600}
+.start{display:flex;align-items:center;gap:14px;margin-block:18px 24px;font-weight:800;font-size:18px;padding:0;text-align:start}
+.when{color:var(--soft);margin-bottom:6px}
+#src li{padding-block:12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#src b{font-weight:800}#src span{color:var(--soft)}
+#feed{display:block;overflow-wrap:anywhere;font-weight:800;margin-top:10px}
+.pill{min-height:44px;padding:4px 18px;border:1px solid currentColor;border-radius:22px;font-weight:600;margin-top:12px}
+footer{color:var(--soft);font-size:15px;padding-block:24px 34px}
+#bar{position:fixed;inset:auto 0 0;background:var(--teal);color:var(--cream);z-index:2;padding-bottom:env(safe-area-inset-bottom,0)}
+#bar .in{padding-block:10px;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+#bar .go{background:var(--gold)!important;color:var(--teal)!important}
+#name{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar input{width:100%;height:26px;margin:0;accent-color:var(--gold);cursor:pointer;display:block}
+.t{display:flex;justify-content:space-between;font-size:14px;font-variant-numeric:tabular-nums}
+.ctl{display:flex;gap:6px}
+.ctl button{min-width:48px;min-height:44px;padding:0 8px;border:1px solid #ffffff59;border-radius:22px;font-size:14px;font-weight:600}
+@media(max-width:560px){.ctl{grid-column:1/-1;justify-content:center;gap:12px}.ctl button{min-width:84px}}
+#msg{grid-column:1/-1;font-size:15px}#msg:empty{display:none}
+</style>
+</head>
+<body>
+<header><div class="in head">
+<a href="#home" aria-label="First Light Santa Cruz, home"><img src="cover.jpg" width="900" height="900" alt="Cover art: sunrise over the bay from Pleasure Point"></a>
+<div><h1><a href="#home">First Light Santa Cruz</a></h1>
+<nav><a href="#home">Home</a><a href="#episodes">Episodes</a><a href="#follow">Follow</a></nav></div>
+</div></header>
+<main class="in">
+<div class="card" id="vhome">
+<p class="note">Private test version of First Light Santa Cruz, only for personal use by its creator. If you happened to stumble across it, please respect this as a private podcast.</p><p class="say">What we do here is powered by experienced local reporters and forecasters. We're picking top stories and sharing the highlights—so please follow the links for the full stories and support local news and the people behind it.</p>
+<p>Our sources: <a target="_blank" rel="noopener" href="https://lookout.co">Lookout Santa Cruz</a>, <a target="_blank" rel="noopener" href="https://www.santacruzsentinel.com">Santa Cruz Sentinel</a>, <a target="_blank" rel="noopener" href="https://beyondweather.tv">Beyond Weather</a>, <a target="_blank" rel="noopener" href="https://www.lowtide.media">Low Tide Local</a>, <a target="_blank" rel="noopener" href="https://www.weather.gov/mtr">National Weather Service</a>, <a target="_blank" rel="noopener" href="https://tidesandcurrents.noaa.gov">NOAA</a> and the <a target="_blank" rel="noopener" href="https://www.santacruzca.gov">City of Santa Cruz Water Department</a>.</p>
+<h3 id="episodes">Latest episodes</h3>
+<ul id="eps"></ul>
+<p id="wait" role="status">Getting the latest episodes…</p>
+<h3 id="follow">Follow in your podcast app</h3>
+<p>Get each morning's episode by itself. In Overcast, tap +, then Add URL, and paste this address:</p>
+<span id="feed"></span>
+<button class="pill" id="copy">Copy the address</button>
+</div>
+<div class="card" id="vep" hidden>
+<a class="back" href="#home">All episodes</a>
+<p class="when" id="when"></p>
+<h2 id="title"></h2>
+<button class="start" id="start"><span class="go"><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span><span id="startt"></span></button>
+<p class="note">Private test version of First Light Santa Cruz, only for personal use by its creator. If you happened to stumble across it, please respect this as a private podcast.</p><p class="say">What we do here is powered by experienced local reporters and forecasters. We're picking top stories and sharing the highlights—so please follow the links for the full stories and support local news and the people behind it.</p>
+<h3>Sources &amp; Full Stories:</h3>
+<ul id="src"></ul>
+</div>
+</main>
+<footer class="in">Made with AI under the direction of a real person, Eric. Both hosts are AI voices. Our sources are not affiliated with this show and have not endorsed it.</footer>
+<div id="bar" hidden><div class="in">
+<button class="go" id="go" aria-label="Play"><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+<div><div id="name"></div><input type="range" id="pos" min="0" max="1" value="0" step="1" aria-label="Place in the episode"><div class="t"><span id="now">0:00</span><span id="len"></span></div></div>
+<div class="ctl"><button id="back" aria-label="Back 15 seconds">−15 s</button><button id="fwd" aria-label="Ahead 30 seconds">+30 s</button><button id="rate" aria-label="Playback speed">1×</button></div>
+<p id="msg" role="status"></p>
+</div></div>
+<audio id="au" preload="metadata"></audio>
+<script>
+{
+const FEED='https://935f4e03bd35.jellypod.com/rss';
+const $=i=>document.getElementById(i),au=$('au');
+let eps=window.EPISODES||[],cur=null,open=null,pending=0;
+const mmss=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const web=u=>{try{const x=new URL(u,location.href);return /^https?:$/.test(x.protocol)?x.href:''}catch{return ''}};
+const day=(d,o)=>new Date(d).toLocaleDateString('en-US',{timeZone:'America/Los_Angeles',...o});
+const slug=e=>day(e.date,{month:'short',day:'numeric',year:'numeric'}).toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},load=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const el=(t,x,c)=>{const n=document.createElement(t);if(x)n.textContent=x;if(c)n.className=c;return n};
+
+const icon=()=>$('go').cloneNode(true).childNodes;
+function marks(){
+  const on=e=>!!cur&&cur.id===e.id&&!au.paused;
+  for(const b of document.querySelectorAll('#eps .go')){const e=eps.find(x=>x.id===b.dataset.id);b.classList.toggle('on',on(e));b.setAttribute('aria-label',(on(e)?'Pause ':'Play ')+e.name)}
+  $('go').classList.toggle('on',!au.paused);$('go').setAttribute('aria-label',au.paused?'Play':'Pause');
+  if(open){const o=on(open);$('start').firstChild.classList.toggle('on',o);$('startt').textContent=o?'Pause':'Play, '+mmss(open.secs)}
+}
+function list(){
+  $('eps').replaceChildren(...eps.map(e=>{
+    const li=el('li'),b=el('button','','go'),d=el('div'),t=el('b'),a=el('a',e.name),m=el('p'),n=el('a','Sources & Full Stories');
+    b.dataset.id=e.id;b.append(...icon());b.onclick=()=>toggle(e);
+    a.href=n.href='#'+slug(e);t.append(a);
+    m.append(day(e.date,{month:'long',day:'numeric',year:'numeric'})+' · '+mmss(e.secs)+' · ',n);
+    d.append(t);if(e.about)d.append(el('p',e.about));d.append(m);li.append(b,d);return li}));
+  marks();
+}
+/* load an episode into the player without starting it */
+function ready(e){
+  if(cur&&cur.id===e.id)return;
+  au.pause();cur=e;$('msg').textContent='';
+  $('name').textContent=e.name;
+  pending=+load('fl-'+e.id)||0;if(pending>e.secs-15)pending=0;
+  au.src=web(e.audio);
+  $('pos').max=e.secs;$('pos').value=pending;$('now').textContent=mmss(pending);$('len').textContent=mmss(e.secs);
+  if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:e.name,artist:'First Light Santa Cruz',artwork:[{src:new URL('cover.jpg',location.href).href,sizes:'900x900',type:'image/jpeg'}]});
+}
+function toggle(e){
+  ready(e);$('msg').textContent='';
+  $('bar').hidden=false;document.body.style.setProperty('--pb',$('bar').offsetHeight+'px');
+  au.paused?au.play().catch(()=>{}):au.pause();
+}
+function route(){
+  open=eps.find(e=>'#'+slug(e)===location.hash)||null;
+  $('vhome').hidden=!!open;$('vep').hidden=!open;
+  if(open){
+    $('title').textContent=open.name;
+    $('when').textContent=day(open.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+    $('src').replaceChildren(...open.sources.map(s=>{
+      const li=el('li'),u=web(s.url);li.append(el('b',s.outlet),' — ');
+      if(u){const a=el('a',s.title);a.href=u;a.target='_blank';a.rel='noopener';li.append(a)}else li.append(s.title);
+      if(s.by)li.append(' ',el('span','('+s.by+')'));return li}));
+    if(!open.sources.length)$('src').append(el('li','The links for this episode are on their way.'));
+  }
+  marks();
+}
+
+/* turn one feed item into an episode: name, date, length, audio and sources */
+function item(i){
+  const g=t=>i.getElementsByTagName(t)[0],full=g('title')?.textContent||'';
+  const box=new DOMParser().parseFromString(g('content:encoded')?.textContent||'','text/html');
+  const sources=[...box.querySelectorAll('li')].map(l=>{
+    const a=l.querySelector('a'),t=l.textContent.trim(),cut=t.indexOf(' — ');
+    if(!a||cut<0)return null;
+    const title=a.textContent.trim(),m=t.slice(t.indexOf(title,cut)+title.length).trim().match(/^\((.*)\)$/);
+    return{outlet:t.slice(0,cut),title,url:a.getAttribute('href'),by:m?m[1]:''}}).filter(Boolean);
+  const d=(g('itunes:duration')?.textContent||'0').split(':').reduce((a,b)=>a*60+ +b,0);
+  const about=[...box.querySelectorAll('p')].map(p=>p.textContent.trim()).find(t=>/^[A-Z][a-z]+\.? \d+:/.test(t))||'';
+  return{id:g('guid')?.textContent||full,name:full.replace(/^First Light Santa Cruz,[^:]*:\s*/,''),date:new Date(g('pubDate')?.textContent).toISOString(),secs:d,about:about.replace(/^[^:]*:\s*/,''),audio:g('enclosure')?.getAttribute('url')||'',sources};
+}
+async function refresh(){
+  if(window.DRAFT)return;
+  try{
+    const r=await fetch(FEED,{cache:'no-store'});if(!r.ok)throw 0;
+    const x=new DOMParser().parseFromString(await r.text(),'text/xml');
+    const got=[...x.querySelectorAll('item')].flatMap(i=>{try{return[item(i)]}catch{return[]}}).filter(e=>e.audio).sort((a,b)=>b.date.localeCompare(a.date));
+    if(!got.length)throw 0;
+    eps=got;$('wait').hidden=true;
+    list();route();
+  }catch{if(!eps.length)$('wait').textContent="The episodes didn't load. Check your connection, then reload this page."}
+}
+au.addEventListener('loadedmetadata',()=>{if(isFinite(au.duration)){$('pos').max=Math.floor(au.duration);$('len').textContent=mmss(au.duration)}if(pending){au.currentTime=pending;pending=0}});
+au.addEventListener('timeupdate',()=>{if(pending)return;$('pos').value=au.currentTime;$('now').textContent=mmss(au.currentTime);if(cur)save('fl-'+cur.id,Math.floor(au.currentTime))});
+for(const v of['play','pause','ended'])au.addEventListener(v,marks);
+au.addEventListener('error',()=>{$('msg').textContent="This episode's audio didn't load. Check your connection and try again."});
+const jump=n=>{const t=(pending||au.currentTime)+n,m=au.duration||cur.secs;if(au.readyState)au.currentTime=Math.min(Math.max(0,t),m);else{pending=Math.min(Math.max(0,t),m);$('pos').value=pending;$('now').textContent=mmss(pending)}};
+$('go').onclick=()=>cur&&toggle(cur);$('start').onclick=()=>open&&toggle(open);
+$('feed').textContent=FEED;$('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(FEED)}catch{ok=false}$('copy').textContent=ok?'Copied':'Press and hold the address to copy it';setTimeout(()=>$('copy').textContent='Copy the address',2500)};
+$('back').onclick=()=>jump(-15);$('fwd').onclick=()=>jump(30);
+$('pos').oninput=e=>{const v=+e.target.value;$('now').textContent=mmss(v);if(au.readyState)au.currentTime=v;else pending=v};
+const rates=[1,1.25,1.5,.8];$('rate').onclick=()=>{const r=rates[(rates.indexOf(au.playbackRate)+1)%4];au.defaultPlaybackRate=au.playbackRate=r;$('rate').textContent=r+'×'};
+if('mediaSession'in navigator)for(const[k,f]of[['play',()=>au.play()],['pause',()=>au.pause()],['seekbackward',()=>jump(-15)],['seekforward',()=>jump(30)]])try{navigator.mediaSession.setActionHandler(k,f)}catch{}
+addEventListener('hashchange',()=>{route();const h=location.hash;if(open||h==='#home'||!h)scrollTo(0,0);else document.querySelector(h==='#episodes'||h==='#follow'?h:'body').scrollIntoView()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+list();route();refresh();
+}
+</script>
+</body>
+</html>
