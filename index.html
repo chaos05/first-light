@@ -35,16 +35,15 @@ main.in{position:relative;margin-top:-84px}
 .card{background:var(--card);border-radius:12px;padding:clamp(20px,4.4vw,36px)}
 .card p+p{margin-top:14px}
 .note{color:var(--soft)}
-.say{font-size:clamp(18px,2.6vw,20px);line-height:1.45;font-weight:600}
 h2{font-size:clamp(26px,4.8vw,36px)}
-h3{font-size:21px;margin-top:32px}
+h3{font-size:21px;margin-top:32px}h3+p{margin-top:8px}
 ul{list-style:none;padding:0;margin-top:6px}
-#eps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;padding-block:20px;border-bottom:1px solid var(--line)}
-#eps li:last-child,#src li:last-child{border:0;padding-bottom:0}
-#eps b{display:block;font-size:19px;line-height:1.25;font-weight:800}
-#eps b a{color:inherit;text-decoration:none}#eps b a:hover{text-decoration:underline}
-#eps p{margin-top:5px;font-size:16px;line-height:1.45;color:var(--soft)}
-#eps p+p{margin-top:5px}
+.eps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;padding-block:20px;border-bottom:1px solid var(--line)}
+.eps li:last-child,#src li:last-child{border:0;padding-bottom:0}
+.eps b{display:block;font-size:19px;line-height:1.25;font-weight:800}
+.eps b a{color:inherit;text-decoration:none}.eps b a:hover{text-decoration:underline}
+.eps p{margin-top:5px;font-size:16px;line-height:1.45;color:var(--soft)}
+.eps p+p{margin-top:5px}
 .go{width:52px;height:52px;border-radius:50%;background:var(--teal);color:var(--gold);display:grid;place-items:center;flex:none}
 :root[data-theme=dark] .go{background:var(--gold);color:var(--teal)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .go{background:var(--gold);color:var(--teal)}}
@@ -52,6 +51,11 @@ ul{list-style:none;padding:0;margin-top:6px}
 .go .b,.go.on .a{display:none}.go.on .b{display:block}
 .back{display:inline-flex;align-items:center;min-height:44px;margin-top:-10px;font-weight:600}
 .start{display:flex;align-items:center;gap:14px;margin-block:18px 24px;font-weight:800;font-size:18px;padding:0;text-align:start}
+.note+h3{margin-top:22px}
+.after{margin-top:26px}
+.dots{list-style:disc;padding-left:22px}.dots li{padding-block:3px}
+.dots li::marker{color:var(--soft)}
+a.pill{display:inline-flex;align-items:center;text-decoration:none;margin-top:18px}
 .when{color:var(--soft);margin-bottom:6px}
 #src li{padding-block:12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 #src b{font-weight:800}#src span{color:var(--soft)}
@@ -74,26 +78,45 @@ footer{color:var(--soft);font-size:15px;padding-block:24px 34px}
 <header><div class="in head">
 <a href="#home" aria-label="First Light Santa Cruz, home"><img src="cover.jpg" width="900" height="900" alt="Cover art: sunrise over the bay from Pleasure Point"></a>
 <div><h1><a href="#home">First Light Santa Cruz</a></h1>
-<nav><a href="#home">Home</a><a href="#episodes">Episodes</a><a href="#follow">Follow</a></nav></div>
+<nav><a href="#home">Home</a><a href="#all">Episodes</a><a href="#follow">Follow</a></nav></div>
 </div></header>
 <main class="in">
 <div class="card" id="vhome">
-<p class="note">Private test version of First Light Santa Cruz, only for personal use by its creator. If you happened to stumble across it, please respect this as a private podcast.</p><p class="say">What we do here is powered by experienced local reporters and forecasters. We're picking top stories and sharing the highlights—so please follow the links for the full stories and support local news and the people behind it.</p>
-<p>Our sources: <a target="_blank" rel="noopener" href="https://lookout.co">Lookout Santa Cruz</a>, <a target="_blank" rel="noopener" href="https://www.santacruzsentinel.com">Santa Cruz Sentinel</a>, <a target="_blank" rel="noopener" href="https://beyondweather.tv">Beyond Weather</a>, <a target="_blank" rel="noopener" href="https://www.lowtide.media">Low Tide Local</a>, <a target="_blank" rel="noopener" href="https://www.weather.gov/mtr">National Weather Service</a>, <a target="_blank" rel="noopener" href="https://tidesandcurrents.noaa.gov">NOAA</a> and the <a target="_blank" rel="noopener" href="https://www.santacruzca.gov">City of Santa Cruz Water Department</a>.</p>
-<h3 id="episodes">Latest episodes</h3>
-<ul id="eps"></ul>
-<p id="wait" role="status">Getting the latest episodes…</p>
+<p class="note">Private test version of First Light Santa Cruz, only for personal use by its creator. If you happened to stumble across it, please respect this as a private podcast.</p>
+<h3>Latest episode</h3>
+<ul class="eps" id="latest"></ul>
+<p class="wait" role="status">Getting the latest episodes…</p>
+<p class="after">What we do here is powered by experienced local reporters and forecasters. We're picking top stories and sharing the highlights—so please follow the links for the full stories and support local news and the people behind it.</p>
+<p>Our sources:</p>
+<ul class="dots">
+<li><a target="_blank" rel="noopener" href="https://lookout.co">Lookout Santa Cruz</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.santacruzsentinel.com">Santa Cruz Sentinel</a></li>
+<li><a target="_blank" rel="noopener" href="https://beyondweather.tv">Beyond Weather</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.lowtide.media">Low Tide Local</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.weather.gov/mtr">National Weather Service</a></li>
+<li><a target="_blank" rel="noopener" href="https://tidesandcurrents.noaa.gov">NOAA</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.santacruzca.gov">City of Santa Cruz Water Department</a></li>
+</ul>
+<div id="older"><h3>Previous episodes</h3>
+<ul class="eps" id="prev"></ul></div>
+<a class="pill all" href="#all">All episodes</a>
 <h3 id="follow">Follow in your podcast app</h3>
-<p>Get each morning's episode by itself. In Overcast, tap +, then Add URL, and paste this address:</p>
+<p>Get each morning's episode automatically. In Overcast, tap +, then Add URL, and paste this address:</p>
 <span id="feed"></span>
 <button class="pill" id="copy">Copy the address</button>
 </div>
+<div class="card" id="vall" hidden>
+<a class="back" href="#home">Home</a>
+<h2>All episodes</h2>
+<ul class="eps" id="every"></ul>
+<p class="wait" role="status">Getting the latest episodes…</p>
+</div>
 <div class="card" id="vep" hidden>
-<a class="back" href="#home">All episodes</a>
+<a class="back" href="#all">All episodes</a>
 <p class="when" id="when"></p>
 <h2 id="title"></h2>
 <button class="start" id="start"><span class="go"><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span><span id="startt"></span></button>
-<p class="note">Private test version of First Light Santa Cruz, only for personal use by its creator. If you happened to stumble across it, please respect this as a private podcast.</p><p class="say">What we do here is powered by experienced local reporters and forecasters. We're picking top stories and sharing the highlights—so please follow the links for the full stories and support local news and the people behind it.</p>
+<p class="note">Private test version of First Light Santa Cruz, only for personal use by its creator. If you happened to stumble across it, please respect this as a private podcast.</p><p>What we do here is powered by experienced local reporters and forecasters. We're picking top stories and sharing the highlights—so please follow the links for the full stories and support local news and the people behind it.</p>
 <h3>Sources &amp; Full Stories:</h3>
 <ul id="src"></ul>
 </div>
@@ -121,17 +144,22 @@ const el=(t,x,c)=>{const n=document.createElement(t);if(x)n.textContent=x;if(c)n
 const icon=()=>$('go').cloneNode(true).childNodes;
 function marks(){
   const on=e=>!!cur&&cur.id===e.id&&!au.paused;
-  for(const b of document.querySelectorAll('#eps .go')){const e=eps.find(x=>x.id===b.dataset.id);b.classList.toggle('on',on(e));b.setAttribute('aria-label',(on(e)?'Pause ':'Play ')+e.name)}
+  for(const b of document.querySelectorAll('.eps .go')){const e=eps.find(x=>x.id===b.dataset.id);b.classList.toggle('on',on(e));b.setAttribute('aria-label',(on(e)?'Pause ':'Play ')+e.name)}
   $('go').classList.toggle('on',!au.paused);$('go').setAttribute('aria-label',au.paused?'Play':'Pause');
   if(open){const o=on(open);$('start').firstChild.classList.toggle('on',o);$('startt').textContent=o?'Pause':'Play, '+mmss(open.secs)}
 }
 function list(){
-  $('eps').replaceChildren(...eps.map(e=>{
+  const row=e=>{
     const li=el('li'),b=el('button','','go'),d=el('div'),t=el('b'),a=el('a',e.name),m=el('p'),n=el('a','Sources & Full Stories');
     b.dataset.id=e.id;b.append(...icon());b.onclick=()=>toggle(e);
     a.href=n.href='#'+slug(e);t.append(a);
-    m.append(day(e.date,{month:'long',day:'numeric',year:'numeric'})+' · '+mmss(e.secs)+' · ',n);
-    d.append(t);if(e.about)d.append(el('p',e.about));d.append(m);li.append(b,d);return li}));
+    m.append(day(e.date,{month:'long',day:'numeric',year:'numeric'})+' ·\u00a0 '+mmss(e.secs)+' ·\u00a0 ',n);
+    d.append(t);if(e.about)d.append(el('p',e.about));d.append(m);li.append(b,d);return li};
+  $('latest').replaceChildren(...eps.slice(0,1).map(row));
+  $('prev').replaceChildren(...eps.slice(1,4).map(row));
+  $('every').replaceChildren(...eps.map(row));
+  $('older').hidden=eps.length<2;
+  for(const w of document.querySelectorAll('.wait'))w.hidden=!!eps.length;
   marks();
 }
 /* load an episode into the player without starting it */
@@ -151,7 +179,7 @@ function toggle(e){
 }
 function route(){
   open=eps.find(e=>'#'+slug(e)===location.hash)||null;
-  $('vhome').hidden=!!open;$('vep').hidden=!open;
+  const all=!open&&location.hash==='#all';$('vall').hidden=!all;$('vhome').hidden=!!open||all;$('vep').hidden=!open;
   if(open){
     $('title').textContent=open.name;
     $('when').textContent=day(open.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
@@ -184,9 +212,9 @@ async function refresh(){
     const x=new DOMParser().parseFromString(await r.text(),'text/xml');
     const got=[...x.querySelectorAll('item')].flatMap(i=>{try{return[item(i)]}catch{return[]}}).filter(e=>e.audio).sort((a,b)=>b.date.localeCompare(a.date));
     if(!got.length)throw 0;
-    eps=got;$('wait').hidden=true;
+    eps=got;
     list();route();
-  }catch{if(!eps.length)$('wait').textContent="The episodes didn't load. Check your connection, then reload this page."}
+  }catch{if(!eps.length)for(const w of document.querySelectorAll('.wait'))w.textContent="The episodes didn't load. Check your connection, then reload this page."}
 }
 au.addEventListener('loadedmetadata',()=>{if(isFinite(au.duration)){$('pos').max=Math.floor(au.duration);$('len').textContent=mmss(au.duration)}if(pending){au.currentTime=pending;pending=0}});
 au.addEventListener('timeupdate',()=>{if(pending)return;$('pos').value=au.currentTime;$('now').textContent=mmss(au.currentTime);if(cur)save('fl-'+cur.id,Math.floor(au.currentTime))});
@@ -199,7 +227,7 @@ $('back').onclick=()=>jump(-15);$('fwd').onclick=()=>jump(30);
 $('pos').oninput=e=>{const v=+e.target.value;$('now').textContent=mmss(v);if(au.readyState)au.currentTime=v;else pending=v};
 const rates=[1,1.25,1.5,.8];$('rate').onclick=()=>{const r=rates[(rates.indexOf(au.playbackRate)+1)%4];au.defaultPlaybackRate=au.playbackRate=r;$('rate').textContent=r+'×'};
 if('mediaSession'in navigator)for(const[k,f]of[['play',()=>au.play()],['pause',()=>au.pause()],['seekbackward',()=>jump(-15)],['seekforward',()=>jump(30)]])try{navigator.mediaSession.setActionHandler(k,f)}catch{}
-addEventListener('hashchange',()=>{route();const h=location.hash;if(open||h==='#home'||!h)scrollTo(0,0);else document.querySelector(h==='#episodes'||h==='#follow'?h:'body').scrollIntoView()});
+addEventListener('hashchange',()=>{route();const h=location.hash;if(h==='#follow')$('follow').scrollIntoView();else scrollTo(0,0)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 list();route();refresh();
 }
