@@ -104,6 +104,9 @@ footer{color:var(--soft);font-size:15px;padding-block:24px 34px}
 <p>Get each morning's episode automatically. In Overcast, tap +, then Add URL, and paste this address:</p>
 <span id="feed"></span>
 <button class="pill" id="copy">Copy the address</button>
+<div id="tests"><h3>Also testing: First Light Ocean County</h3>
+<p>The same kind of morning show, tried out in another town: Ocean County, New Jersey. It isn't part of the Santa Cruz feed.</p>
+<ul class="eps" id="others"></ul></div>
 </div>
 <div class="card" id="vall" hidden>
 <a class="back" href="#home">Home</a>
@@ -112,11 +115,11 @@ footer{color:var(--soft);font-size:15px;padding-block:24px 34px}
 <p class="wait" role="status">Getting the latest episodes…</p>
 </div>
 <div class="card" id="vep" hidden>
-<a class="back" href="#all">All episodes</a>
+<a class="back" id="up" href="#all">All episodes</a>
 <p class="when" id="when"></p>
 <h2 id="title"></h2>
 <button class="start" id="start"><span class="go"><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span><span id="startt"></span></button>
-<p class="note">Private test version of First Light Santa Cruz, only for personal use by its creator. If you happened to stumble across it, please respect this as a private podcast.</p><p>What we do here is powered by experienced local reporters and forecasters. We're picking top stories and sharing the highlights—so please follow the links for the full stories and support local news and the people behind it.</p>
+<p class="note">Private test version of <span id="show">First Light Santa Cruz</span>, only for personal use by its creator. If you happened to stumble across it, please respect this as a private podcast.</p><p>What we do here is powered by experienced local reporters and forecasters. We're picking top stories and sharing the highlights—so please follow the links for the full stories and support local news and the people behind it.</p>
 <h3>Sources &amp; Full Stories:</h3>
 <ul id="src"></ul>
 </div>
@@ -133,19 +136,42 @@ footer{color:var(--soft);font-size:15px;padding-block:24px 34px}
 {
 const FEED=new URL('feed.xml',location.href.split('#')[0]).href;
 const BACKUP='https://935f4e03bd35.jellypod.com/rss'; /* still read during the trial, in case a morning's copy is late */
+/* test episodes for other towns: kept here by hand, never in the Santa Cruz feed */
+const TESTS=[{
+  id:'ocean-county-2026-12-23',show:'First Light Ocean County',slug:'ocean-county-dec-23-2026',
+  name:'Christmas Eve storm, Toms River housing, Seaside Heights hotel',
+  about:'A state of emergency for the Christmas Eve storm, a housing ruling in Toms River, and new plans for an empty Seaside Heights hotel.',
+  date:'2026-12-23T17:00:00Z',secs:0/*SECS*/,audio:'ocean-county/2026-12-23.mp3',
+  sources:[
+    {outlet:'Jersey Shore Online',title:'NJ Declares State Of Emergency Ahead Of Christmas Eve Storm',url:'https://www.jerseyshoreonline.com/ocean-county/nj-declares-state-of-emergency-ahead-of-christmas-eve-storm/',by:'Jason Allentoff'},
+    {outlet:'Jersey Shore Online',title:'Judge Opens Door To Developer Lawsuits Against Toms River',url:'https://www.jerseyshoreonline.com/toms-river/judge-opens-door-to-developer-lawsuits-against-toms-river/',by:'Stephanie A. Faughnan'},
+    {outlet:'Lavallette-Seaside Shorebeat',title:'Apartments, Shops, Restaurant Proposed For Long-Vacant Seaside Heights Hotel',url:'https://shorebeat.com/lavallette-seaside/2026/12/apartments-shops-restaurant-proposed-to-replace-seaside-heights-hotel-vacant-for-16-years/',by:'Daniel Nee'},
+    {outlet:'Lavallette-Seaside Shorebeat',title:'Funtown Pier Owner Seeks to Expand Rebuilt Pier, Add Rides in Seaside Park',url:'https://shorebeat.com/lavallette-seaside/2026/12/funtown-pier-owner-seeks-to-expand-rebuilt-pier-add-rides-in-seaside-park/',by:'Daniel Nee'},
+    {outlet:'Lavallette-Seaside Shorebeat',title:'Lavallette Permits Filming of Netflix Series in Town After Split Vote',url:'https://shorebeat.com/lavallette-seaside/2026/12/lavallette-permits-filming-of-netflix-series-in-town-after-split-vote/',by:'Daniel Nee'},
+    {outlet:'Patch',title:'2,700 Banned Vape Products Seized From Ocean County Businesses',url:'https://patch.com/new-jersey/tomsriver/2-700-banned-vape-products-seized-seaside-heights-businesses',by:'Karen Wall'},
+    {outlet:'Jersey Shore Online',title:'From Toms River To Hollywood: Director Returns To Inspire Students',url:'https://www.jerseyshoreonline.com/toms-river/from-toms-river-to-hollywood-director-returns-to-inspire-students/',by:'Chris Lundy'},
+    {outlet:'Jersey Shore Online',title:'$600,000 Winning Lottery Ticket Sold In Ocean County',url:'https://www.jerseyshoreonline.com/jackson/600000-winning-lottery-ticket-sold-in-ocean-county/',by:'Jason Allentoff'},
+    {outlet:'Lavallette-Seaside Shorebeat',title:'Barrier Island Towns Offering Holiday, Pre-Season 2027 Beach Badge Sales',url:'https://shorebeat.com/lavallette-seaside/2026/12/barrier-island-towns-offering-holiday-pre-season-beach-badge-sales/',by:'Daniel Nee'},
+    {outlet:'Seaside Heights tourism',title:'First Night',url:'https://exit82.com/events/first-night/',by:''},
+    {outlet:'Seaside Heights tourism',title:'Events',url:'https://exit82.com/events/',by:''},
+    {outlet:'National Weather Service',title:'Mount Holly office forecasts',url:'https://www.weather.gov/phi/',by:''},
+    {outlet:'NOAA',title:'Tides at Seaside Heights',url:'https://tidesandcurrents.noaa.gov/noaatidepredictions.html?id=8533071',by:''},
+    {outlet:'NOAA',title:'Barnegat buoy',url:'https://www.ndbc.noaa.gov/station_page.php?station=44091',by:''}]
+}];
 const $=i=>document.getElementById(i),au=$('au');
 let eps=window.EPISODES||[],cur=null,open=null,pending=0;
 const mmss=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const web=u=>{try{const x=new URL(u,location.href);return /^https?:$/.test(x.protocol)?x.href:''}catch{return ''}};
 const day=(d,o)=>new Date(d).toLocaleDateString('en-US',{timeZone:'America/Los_Angeles',...o});
-const slug=e=>day(e.date,{month:'short',day:'numeric',year:'numeric'}).toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const slug=e=>e.slug||day(e.date,{month:'short',day:'numeric',year:'numeric'}).toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},load=k=>{try{return localStorage.getItem(k)}catch{return null}};
 const el=(t,x,c)=>{const n=document.createElement(t);if(x)n.textContent=x;if(c)n.className=c;return n};
 
+const find=f=>eps.find(f)||TESTS.find(f);
 const icon=()=>$('go').cloneNode(true).childNodes;
 function marks(){
   const on=e=>!!cur&&cur.id===e.id&&!au.paused;
-  for(const b of document.querySelectorAll('.eps .go')){const e=eps.find(x=>x.id===b.dataset.id);b.classList.toggle('on',on(e));b.setAttribute('aria-label',(on(e)?'Pause ':'Play ')+e.name)}
+  for(const b of document.querySelectorAll('.eps .go')){const e=find(x=>x.id===b.dataset.id);b.classList.toggle('on',on(e));b.setAttribute('aria-label',(on(e)?'Pause ':'Play ')+e.name)}
   $('go').classList.toggle('on',!au.paused);$('go').setAttribute('aria-label',au.paused?'Play':'Pause');
   if(open){const o=on(open);$('start').firstChild.classList.toggle('on',o);$('startt').textContent=o?'Pause':'Play, '+mmss(open.secs)}
 }
@@ -159,6 +185,7 @@ function list(){
   $('latest').replaceChildren(...eps.slice(0,1).map(row));
   $('prev').replaceChildren(...eps.slice(1,4).map(row));
   $('every').replaceChildren(...eps.map(row));
+  $('others').replaceChildren(...TESTS.map(row));$('tests').hidden=!TESTS.length;
   $('older').hidden=eps.length<2;
   for(const w of document.querySelectorAll('.wait'))w.hidden=!!eps.length;
   marks();
@@ -171,7 +198,7 @@ function ready(e){
   pending=+load('fl-'+e.id)||0;if(pending>e.secs-15)pending=0;
   au.src=web(e.audio);
   $('pos').max=e.secs;$('pos').value=pending;$('now').textContent=mmss(pending);$('len').textContent=mmss(e.secs);
-  if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:e.name,artist:'First Light Santa Cruz',artwork:[{src:new URL('cover.jpg',location.href).href,sizes:'900x900',type:'image/jpeg'}]});
+  if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:e.name,artist:e.show||'First Light Santa Cruz',artwork:e.show?[]:[{src:new URL('cover.jpg',location.href).href,sizes:'900x900',type:'image/jpeg'}]});
 }
 function toggle(e){
   ready(e);$('msg').textContent='';
@@ -179,11 +206,12 @@ function toggle(e){
   au.paused?au.play().catch(()=>{}):au.pause();
 }
 function route(){
-  open=eps.find(e=>'#'+slug(e)===location.hash)||null;
+  open=find(e=>'#'+slug(e)===location.hash)||null;
   const all=!open&&location.hash==='#all';$('vall').hidden=!all;$('vhome').hidden=!!open||all;$('vep').hidden=!open;
   if(open){
-    $('title').textContent=open.name;
-    $('when').textContent=day(open.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+    $('title').textContent=open.name;$('show').textContent=open.show||'First Light Santa Cruz';
+    $('up').href=open.show?'#home':'#all';$('up').textContent=open.show?'Home':'All episodes';
+    $('when').textContent=(open.show?open.show+', ':'')+day(open.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
     $('src').replaceChildren(...open.sources.map(s=>{
       const li=el('li'),u=web(s.url);li.append(el('b',s.outlet),' — ');
       if(u){const a=el('a',s.title);a.href=u;a.target='_blank';a.rel='noopener';li.append(a)}else li.append(s.title);
