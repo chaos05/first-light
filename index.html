@@ -244,6 +244,8 @@ async function refresh(){
     const [ours,theirs]=await Promise.all([FEED,BACKUP].map(u=>read(u).catch(()=>[])));
     const got=[...ours,...theirs.filter(e=>!ours.some(o=>o.id===e.id))].sort((a,b)=>b.date.localeCompare(a.date));
     if(!got.length)throw 0;
+    /* two episodes on one day get their own addresses: the later one ends in -2 */
+    const used={};for(const e of [...got].reverse()){const s=slug(e);used[s]=(used[s]||0)+1;if(used[s]>1)e.slug=s+'-'+used[s]}
     eps=got;
     list();route();
   }catch{if(!eps.length)for(const w of document.querySelectorAll('.wait'))w.textContent="The episodes didn't load. Check your connection, then reload this page."}
